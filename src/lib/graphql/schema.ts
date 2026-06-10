@@ -1,20 +1,20 @@
 export const typeDefs = /* GraphQL */ `
 	type User {
-		id: ID!
+		id: Int!
 		name: String!
 		email: String!
-		posts(id: ID): [Post!]!
+		posts: [Post!]!
 	}
 
 	type Post {
-		id: ID!
+		id: Int!
 		title: String!
-		content: String!
-		author: [User!]!
+		content: String
+		authorId: Int!
 	}
 
 	type Query {
 		users: [User!]!
-		posts(id: ID): [Post!]!
+		posts: [Post!]!
 	}
 `;

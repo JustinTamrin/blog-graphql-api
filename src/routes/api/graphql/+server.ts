@@ -1,4 +1,5 @@
-// src/routes/api/graphql/+server.ts
 import { yoga } from '$lib/graphql/yoga';
+import type { RequestHandler } from '@sveltejs/kit';
 
-export { yoga as GET, yoga as POST, yoga as OPTIONS };
+export const GET: RequestHandler = ({ request }) => yoga.fetch(request);
+export const POST: RequestHandler = ({ request }) => yoga.fetch(request);

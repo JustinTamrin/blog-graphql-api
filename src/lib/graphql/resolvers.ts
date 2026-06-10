@@ -1,28 +1,18 @@
-import { posts, users } from './data';
+import { prisma } from '$lib/prisma';
 
 export const resolvers = {
 	Query: {
-		users: () => {
-			return users;
-		},
-		posts: (_: any, args: any) => {
-			if (args.id) {
-				return posts.filter((post) => post.id === args.id);
-			}
-			return posts;
-		}
+		users: () => prisma.user.findMany(),
+		posts: () => prisma.post.findMany()
 	},
+
 	User: {
-		posts: (user: any, args: any) => {
-			if (args.id) {
-				return posts.filter((post) => post.authorId === args.id);
-			}
-			return posts.filter((post) => post.authorId === user.id);
-		}
-	},
-	Post: {
-		author: (post: any) => {
-			return users.filter((user) => user.id === post.authorId);
+		posts: (parent: any) => {
+			return prisma.post.findMany({
+				where: {
+					authorId: parent.id
+				}
+			});
 		}
 	}
 };
